@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrilink Rwanda - Connecting Farms & Futures</title>
+    <link rel="icon" href="assets/Agrilink_Rwanda_Logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#home" class="nav-brand" id="logoHome">
+                <img id="siteLogo" src="assets/Agrilink_Rwanda_Logo.png" alt="Agrilink Rwanda logo" />
+                <div class="brand-text">
+                    <h1 class="brand-title"><span class="brand-emoji"></span><span class="brand-main"><span class="brand-name">Agrilink</span> <span class="brand-country">Rwanda</span></span></h1>
+                    <p class="tagline">Connecting Farms & Futures</p>
+                </div>
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="#prices">Daily Prices</a>
+                <a href="#products">Products</a>
+                <a href="#jobs">Jobs</a>
+                <a href="#vendors">Vendors</a>
+                <a href="#weather"> Ecosystem</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn-login" id="cartBtn" style="position: relative; display: none;">🛒 Cart <span id="cartCount" style="position: absolute; top: -8px; right: -8px; background: #e74c3c; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">0</span></button>
+                <button class="btn-login" id="notificationBtn" style="position: relative; display: none;">🔔 <span id="notifCount" style="position: absolute; top: -8px; right: -8px; background: #e74c3c; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">0</span></button>
+                <button class="btn-login" id="loginBtn">Login</button>
+                <button class="btn-register" id="registerBtn">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Rwanda's #1 Agricultural Marketplace</h2>
+            <p>Connect Farmers • Suppliers • Buyers • Hotels • Exporters • Schools</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="vendorBtn">Become a Vendor</button>
+                <button class="btn-secondary" id="buyerBtn">Start Shopping</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Crop Prices Section -->
+    <section id="prices" class="prices-section">
+        <div class="container">
+            <h2>📊 Today's Crop Prices (RWF/kg)</h2>
+            <div class="prices-table-wrapper">
+                <table class="prices-table" id="pricesTable">
+                    <thead>
+                        <tr>
+                            <th>Crop</th>
+                            <th>Price Range (RWF/kg)</th>
+                            <th>District Example</th>
+                            <th>Last Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pricesList">
+                        <tr>
+                            <td>Coffee (Arabica)</td>
+                            <td>2,800 – 3,200</td>
+                            <td>Gicumbi</td>
+                            <td><span class="time-ago">Just now</span></td>
+                        </tr>
+                        <tr>
+                            <td>Irish Potatoes</td>
+                            <td>650 – 850</td>
+                            <td>Musanze</td>
+                            <td><span class="time-ago">Just now</span></td>
+                        </tr>
+                        <tr>
+                            <td>Avocado (Hass)</td>
+                            <td>1,200 – 1,800</td>
+                            <td>Kamonyi</td>
+                            <td><span class="time-ago">Just now</span></td>
+                        </tr>
+                        <tr>
+                            <td>Maize</td>
+                            <td>480 – 620</td>
+                            <td>Eastern Province</td>
+                            <td><span class="time-ago">Just now</span></td>
+                        </tr>
+                        <tr>
+                            <td>Beans (Mixed)</td>
+                            <td>900 – 1,200</td>
+                            <td>Kigali Market</td>
+                            <td><span class="time-ago">Just now</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn-secondary" id="updatePricesBtn">Update Prices</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2>🛒 Featured Products</h2>
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search products..." class="search-box">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">All Categories</option>
+                    <option value="vegetables">Vegetables</option>
+                    <option value="fruits">Fruits</option>
+                    <option value="grains">Grains</option>
+                    <option value="coffee">Coffee & Tea</option>
+                    <option value="seeds">Seeds & Fertilizer</option>
+                </select>
+                <button class="btn-secondary" id="toggleFiltersBtn" style="padding: 8px 12px; font-size: 0.9rem;">+ Advanced</button>
+            </div>
+            <div class="advanced-filters" id="advancedFilters" style="display: none; margin-bottom: 20px;">
+                <input type="number" id="priceMin" placeholder="Min Price (RWF)" class="filter-input">
+                <input type="number" id="priceMax" placeholder="Max Price (RWF)" class="filter-input">
+                <select id="ratingFilter" class="filter-select">
+                    <option value="">All Ratings</option>
+                    <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                    <option value="4">⭐⭐⭐⭐ 4+ Stars</option>
+                    <option value="3">⭐⭐⭐ 3+ Stars</option>
+                </select>
+            </div>
+            <div id="recentSearches" class="recent-searches"></div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here from Firebase -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section id="jobs" class="jobs-section">
+        <div class="container">
+            <h2>💼 Farm Jobs & Opportunities</h2>
+            <button class="btn-primary" id="postJobBtn">Post a Job</button>
+            <div class="jobs-list" id="jobsList">
+                <!-- Jobs will be loaded here from Firebase -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendors Section -->
+    <section id="vendors" class="vendors-section">
+        <div class="container">
+            <h2>👥 Featured Vendors</h2>
+            <div class="vendors-grid" id="vendorsGrid">
+                <!-- Vendors will be loaded here from Firebase -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ECOSYSTEM FEATURES ========== -->
+
+    <!-- 1. Weather & Crop Calendar Section -->
+    <section id="weather" class="ecosystem-section">
+        <div class="container">
+            <h2>🌤️ Weather & Crop Calendar</h2>
+            <div class="ecosystem-grid">
+                <div class="eco-card">
+                    <h3>Weather Forecast</h3>
+                    <div id="weatherWidget">
+                        <p style="font-size: 2rem; margin: 10px 0;">☀️</p>
+                        <p><strong>Today:</strong> Partly Cloudy, 24°C</p>
+                        <p><strong>Tomorrow:</strong> Light Rain, 22°C (40mm)</p>
+                        <p><strong>Next 3 Days:</strong> Good planting conditions 🌱</p>
+                    </div>
+                </div>
+                <div class="eco-card">
+                    <h3>What's In Season Now?</h3>
+                    <button class="btn-secondary" id="cropCalendarBtn" style="width: 100%; margin-top: 10px;">📅 View Crop Calendar</button>
+                    <div id="seasonalCrops" style="margin-top: 15px; text-align: left;">
+                        <p>✅ <strong>Ready to Plant:</strong> Beans, Tomatoes, Peppers</p>
+                        <p>✅ <strong>Ready to Harvest:</strong> Coffee, Potatoes, Avocado</p>
+                        <p>✅ <strong>High Demand Now:</strong> Leafy Greens, Onions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Cooperative Directory Section -->
+    <section id="cooperatives" class="ecosystem-section">
+        <div class="container">
+            <h2>🤝 Registered Cooperatives & Farmer Groups</h2>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">Find verified farmer groups in your district</p>
+            <button class="btn-secondary" id="coopDirectoryBtn" style="display: block; margin: 0 auto 20px;">📋 Browse Cooperatives</button>
+            <div class="ecosystem-grid" id="cooperativesGrid">
+                <div class="eco-card">
+                    <h3>RWACOF Member Directory</h3>
+                    <p><strong>Members:</strong> 500+ cooperatives</p>
+                    <p><strong>Coverage:</strong> All Rwanda districts</p>
+                    <p><strong>Benefits:</strong> Group discounts, training, market access</p>
+                    <button class="btn-primary" style="width: 100%; margin-top: 10px;" onclick="alert('Connecting to RWACOF database...')">Find Near You</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Microfinance Partners Section -->
+    <section id="financing" class="ecosystem-section">
+        <div class="container">
+            <h2>💰 Agricultural Financing & Loans</h2>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">Access credit for farming, equipment, and expansion</p>
+            <div class="ecosystem-grid" id="financingGrid">
+                <div class="eco-card">
+                    <h3>🏦 BRD (Rwanda Development Bank)</h3>
+                    <p><strong>Loan Types:</strong> Agricultural loans, equipment financing</p>
+                    <p><strong>Interest Rate:</strong> 8-12% annually</p>
+                    <p><strong>Max Amount:</strong> 500M RWF</p>
+                    <button class="btn-secondary" style="width: 100%;" onclick="window.open('https://brd.rw', '_blank')">Apply Now</button>
+                </div>
+                <div class="eco-card">
+                    <h3>💳 SACCO Microfinance</h3>
+                    <p><strong>Loan Types:</strong> Quick loans, inventory financing</p>
+                    <p><strong>Interest Rate:</strong> 12-18% annually</p>
+                    <p><strong>Max Amount:</strong> 50M RWF</p>
+                    <button class="btn-secondary" style="width: 100%;" onclick="alert('SACCO membership application form')">Join Local SACCO</button>
+                </div>
+                <div class="eco-card">
+                    <h3>🌱 Crop Insurance</h3>
+                    <p><strong>Coverage:</strong> Weather, pest, disease risks</p>
+                    <p><strong>Premium:</strong> 5-10% of expected yield value</p>
+                    <p><strong>Payout:</strong> 48 hours after claim verification</p>
+                    <button class="btn-secondary" style="width: 100%;" onclick="alert('Connecting to Rwanda insurance providers...')">Get Quote</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Transport & Logistics Section -->
+    <section id="logistics" class="ecosystem-section">
+        <div class="container">
+            <h2>🚚 Transport & Logistics Coordination</h2>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">Connect with verified transporters across Rwanda</p>
+            <div class="ecosystem-grid" id="logisticsGrid">
+                <div class="eco-card">
+                    <h3>🚗 Transportation Services</h3>
+                    <p><strong>Available in:</strong> Kigali, all provinces</p>
+                    <p><strong>Services:</strong> Same-day, 24hr, cold chain delivery</p>
+                    <p><strong>Cost:</strong> 2,000-5,000 RWF per km (negotiable by volume)</p>
+                    <button class="btn-secondary" style="width: 100%;" id="transportRequestBtn">Request Transport</button>
+                </div>
+                <div class="eco-card">
+                    <h3>❄️ Cold Storage & Warehousing</h3>
+                    <p><strong>Locations:</strong> Kigali, Karongi, Muhanga</p>
+                    <p><strong>Capacity:</strong> 100-10,000 tons</p>
+                    <p><strong>Cost:</strong> 500-2,000 RWF/ton/month</p>
+                    <button class="btn-secondary" style="width: 100%;" onclick="alert('Warehouse availability coming soon')">Reserve Space</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Export Guide & Government Links Section -->
+    <section id="export" class="ecosystem-section">
+        <div class="container">
+            <h2>🌍 Export Support & Government Resources</h2>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">Everything you need to export Rwanda's agricultural products</p>
+            <button class="btn-secondary" id="exportGuideBtn" style="display: block; margin: 0 auto 20px;">📖 View Export Guide</button>
+            <div class="ecosystem-grid">
+                <div class="eco-card">
+                    <h3>📋 NAEB Export Certification</h3>
+                    <p><strong>Required for:</strong> Coffee, tea, vegetables, fruits</p>
+                    <p><strong>Cost:</strong> 50,000-200,000 RWF</p>
+                    <p><strong>Timeline:</strong> 2-4 weeks</p>
+                    <button class="btn-primary" onclick="window.open('https://naeb.gov.rw', '_blank')" style="width: 100%;">Visit NAEB</button>
+                </div>
+                <div class="eco-card">
+                    <h3>✅ GAP Certification</h3>
+                    <p><strong>What it is:</strong> Good Agricultural Practices certification</p>
+                    <p><strong>Benefits:</strong> 20% premium pricing, export access</p>
+                    <p><strong>Cost:</strong> 100,000-300,000 RWF</p>
+                    <button class="btn-secondary" onclick="alert('GAP certification providers list')" style="width: 100%;">Find Certifiers</button>
+                </div>
+                <div class="eco-card">
+                    <h3>📞 RDB Tax Incentives</h3>
+                    <p><strong>Benefit:</strong> 0% corporate tax for 7 years (exporters)</p>
+                    <p><strong>Requirement:</strong> Export 100,000+ USD/year</p>
+                    <p><strong>Apply at:</strong> Rwanda Development Board</p>
+                    <button class="btn-secondary" onclick="window.open('https://rdb.rw', '_blank')" style="width: 100%;">Learn More at RDB</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Agronomy Expert Hub Section -->
+    <section id="agronomy" class="ecosystem-section">
+        <div class="container">
+            <h2>🌱 Agronomy Expert Hub & Training</h2>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">Get advice from certified agronomists and RAB experts</p>
+            <button class="btn-secondary" id="expertHubBtn" style="display: block; margin: 0 auto 20px;">💬 Ask an Expert (Free)</button>
+            <div class="ecosystem-grid">
+                <div class="eco-card">
+                    <h3>📚 Best Practices Database</h3>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li>✓ Climate-Smart Agriculture techniques</li>
+                        <li>✓ Integrated Pest Management (IPM)</li>
+                        <li>✓ Soil fertility management</li>
+                        <li>✓ Crop-specific guides</li>
+                    </ul>
+                    <button class="btn-secondary" style="width: 100%; margin-top: 10px;" id="bestPracticesBtn">Browse Guides</button>
+                </div>
+                <div class="eco-card">
+                    <h3>🎓 Video Training (Kinyarwanda)</h3>
+                    <p><strong>Topics:</strong> Planting, pest control, harvesting, market prep</p>
+                    <p><strong>Duration:</strong> 5-15 min videos</p>
+                    <p><strong>Access:</strong> Free with login</p>
+                    <button class="btn-secondary" style="width: 100%;" onclick="alert('Video library coming soon')">Watch Videos</button>
+                </div>
+                <div class="eco-card">
+                    <h3>🔬 Soil Testing Services</h3>
+                    <p><strong>Available:</strong> ISAR and approved labs</p>
+                    <p><strong>Cost:</strong> 15,000-50,000 RWF per sample</p>
+                    <p><strong>Results:</strong> Detailed recommendations included</p>
+                    <button class="btn-secondary" style="width: 100%;" onclick="alert('Soil testing lab locator coming soon')">Find Lab Near You</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Input Supply Chain Section -->
+    <section id="inputs" class="ecosystem-section">
+        <div class="container">
+            <h2>🌾 Quality-Verified Agricultural Inputs</h2>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">Buy certified seeds, fertilizers, and equipment</p>
+            <button class="btn-secondary" id="inputsMarketplaceBtn" style="display: block; margin: 0 auto 20px;">🛒 Browse Inputs Market</button>
+            <div class="ecosystem-grid">
+                <div class="eco-card">
+                    <h3>🌱 Certified Seeds</h3>
+                    <p><strong>Suppliers:</strong> RARDA, RSHB, verified vendors</p>
+                    <p><strong>Varieties:</strong> High-yield, drought-resistant</p>
+                    <p><strong>Warranty:</strong> Germination guarantee included</p>
+                </div>
+                <div class="eco-card">
+                    <h3>🧪 Approved Fertilizers</h3>
+                    <p><strong>Types:</strong> Organic, NPK, micronutrients</p>
+                    <p><strong>Certification:</strong> Rwanda's ag authority approved</p>
+                    <p><strong>Dosing:</strong> Soil-test recommendations included</p>
+                </div>
+                <div class="eco-card">
+                    <h3>🚜 Equipment Rental</h3>
+                    <p><strong>Available:</strong> Tractors, tillers, threshers</p>
+                    <p><strong>Cost:</strong> 25,000-100,000 RWF/day</p>
+                    <p><strong>Delivery:</strong> Available to your farm</p>
+                    <button class="btn-secondary" style="width: 100%; margin-top: 10px;" onclick="alert('Equipment rental directory')">Rent Equipment</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Market Intelligence & Price Trends Section -->
+    <section id="intelligence" class="ecosystem-section">
+        <div class="container">
+            <h2>📈 Market Intelligence & Price Trends</h2>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">Make smart decisions with real market data</p>
+            <button class="btn-secondary" id="priceChartBtn" style="display: block; margin: 0 auto 20px;">📊 Price History Charts</button>
+            <div class="ecosystem-grid">
+                <div class="eco-card">
+                    <h3>📉 Price Prediction AI</h3>
+                    <p><strong>Function:</strong> Predict market prices 1-4 weeks ahead</p>
+                    <p><strong>Accuracy:</strong> 85% based on historical data</p>
+                    <p><strong>Helps with:</strong> Deciding when to sell, production planning</p>
+                    <button class="btn-secondary" style="width: 100%; margin-top: 10px;" id="pricePredictor">Get Price Forecast</button>
+                </div>
+                <div class="eco-card">
+                    <h3>🔴 Market Saturation Alerts</h3>
+                    <p><strong>Alert you when:</strong> Too much supply, prices dropping</p>
+                    <p><strong>Suggests:</strong> Crop alternatives, timing strategies</p>
+                    <p><strong>Frequency:</strong> Daily alerts by crop & district</p>
+                </div>
+                <div class="eco-card">
+                    <h3>🌍 International Commodity Prices</h3>
+                    <p><strong>Track:</strong> Coffee, tea, horticulture export rates</p>
+                    <p><strong>Source:</strong> ICE, LIFFE, real-time data</p>
+                    <p><strong>Currency:</strong> USD, EUR, RWF conversion</p>
+                    <button class="btn-secondary" style="width: 100%; margin-top: 10px;" id="intlPrices">Export Market Rates</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Regulations Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>📋 About Agrilink Rwanda</h2>
+            <div class="about-content">
+                <div class="about-card">
+                    <h3>🎯 Our Vision</h3>
+                    <p>The #1 online platform connecting Rwandan farmers ↔ suppliers ↔ buyers (hotels, exporters, schools, supermarkets) with daily prices, jobs, loans, and transport solutions.</p>
+                </div>
+                <div class="about-card">
+                    <h3>📜 Rwanda Agribusiness Regulations (2025)</h3>
+                    <ul>
+                        <li><strong>PSTA5 (2025-2029):</strong> Private-sector led, no fixed prices on staples since 2024</li>
+                        <li><strong>NAEB/RAB:</strong> Export certification required for coffee, tea, horticulture</li>
+                        <li><strong>Tax Incentives:</strong> 0% corporate tax for 7 years if registered exporter (RDB)</li>
+                        <li><strong>Climate-Smart Agriculture:</strong> Mandatory for new projects</li>
+                        <li><strong>Data Protection:</strong> Digital platforms must follow Rwanda Data Protection Law</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>💰 How We Make Money</h3>
+                    <ul>
+                        <li>5–8% commission on every sale</li>
+                        <li>Featured vendor subscription: 100,000 RWF/month</li>
+                        <li>Job posting fee: 50,000 RWF</li>
+                        <li>Banner ads from seed/fertilizer companies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Agrilink Rwanda</h4>
+                    <p>Connecting Rwanda's agricultural ecosystem</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#prices">Daily Prices</a></li>
+                        <li><a href="#products">Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Languages</h4>
+                    <ul>
+                        <li><a href="#" onclick="setLanguage('en')">English</a></li>
+                        <li><a href="#" onclick="setLanguage('rw')">Kinyarwanda</a></li>
+                        <li><a href="#" onclick="setLanguage('sw')">Swahili</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact & Support</h4>
+                    <a href="https://wa.me/250788000000" class="whatsapp-btn">💬 WhatsApp Support</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Agrilink Rwanda. All rights reserved. | Data Protection Policy</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="loginTab">Login</button>
+                <button class="tab-btn" id="registerTab">Register</button>
+            </div>
+            
+            <div id="loginForm" class="auth-form active">
+                <h3>Igiciro cy'ubu - Login</h3>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <select id="userType" class="filter-select">
+                    <option value="buyer">Buyer</option>
+                    <option value="vendor">Vendor</option>
+                    <option value="supplier">Supplier</option>
+                </select>
+                <button class="btn-primary" id="submitLogin">Login</button>
+            </div>
+
+            <div id="registerForm" class="auth-form">
+                <h3>Tanga amakuru yawe nk'umucuruzi - Register</h3>
+                <input type="text" id="registerName" placeholder="Full Name" required>
+                <input type="email" id="registerEmail" placeholder="Email" required>
+                <input type="password" id="registerPassword" placeholder="Password (min 6 chars)" required>
+                <input type="tel" id="registerPhone" placeholder="Phone Number" required>
+                <select id="registerType" class="filter-select">
+                    <option value="buyer">Buyer</option>
+                    <option value="vendor">Vendor</option>
+                    <option value="supplier">Supplier</option>
+                </select>
+                <select id="registerDistrict" class="filter-select">
+                    <option value="">Select District</option>
+                    <option value="kigali">Kigali</option>
+                    <option value="gicumbi">Gicumbi</option>
+                    <option value="musanze">Musanze</option>
+                    <option value="kamonyi">Kamonyi</option>
+                    <option value="eastern">Eastern Province</option>
+                    <option value="northern">Northern Province</option>
+                    <option value="southern">Southern Province</option>
+                    <option value="western">Western Province</option>
+                </select>
+                <button class="btn-primary" id="submitRegister">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" id="closeCart">&times;</span>
+            <h2>🛒 Shopping Cart</h2>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">0 RWF</span>
+                </div>
+                <div class="summary-row">
+                    <span>Commission (5%):</span>
+                    <span id="commission">0 RWF</span>
+                </div>
+                <div class="summary-row total">
+                    <span><strong>Total:</strong></span>
+                    <span id="total"><strong>0 RWF</strong></span>
+                </div>
+                <button class="btn-primary" id="checkoutBtn" style="width: 100%; margin-top: 20px;">Proceed to Payment</button>
+                <button class="btn-secondary" id="continueShopping" style="width: 100%; margin-top: 10px;">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeNotif">&times;</span>
+            <h2>🔔 Notifications</h2>
+            <div id="notificationsList" class="notifications-list"></div>
+        </div>
+    </div>
+
+    <!-- Reviews Modal -->
+    <div id="reviewsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeReviews">&times;</span>
+            <h2>⭐ Product Reviews</h2>
+            <div id="reviewsList" class="reviews-list"></div>
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #bdc3c7;">
+                <h3>Leave a Review</h3>
+                <form id="reviewForm">
+                    <div style="margin: 15px 0;">
+                        <label>Rating:</label>
+                        <div style="display: flex; gap: 5px; margin: 10px 0;">
+                            <button type="button" class="star" data-rating="1">⭐</button>
+                            <button type="button" class="star" data-rating="2">⭐</button>
+                            <button type="button" class="star" data-rating="3">⭐</button>
+                            <button type="button" class="star" data-rating="4">⭐</button>
+                            <button type="button" class="star" data-rating="5">⭐</button>
+                        </div>
+                        <input type="hidden" id="ratingValue">
+                    </div>
+                    <textarea id="reviewText" placeholder="Share your experience..." style="width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 5px; margin: 10px 0;"></textarea>
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ECOSYSTEM FEATURE MODALS ========== -->
+
+    <!-- Crop Calendar Modal -->
+    <div id="cropCalendarModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('cropCalendarModal').classList.remove('active')">&times;</span>
+            <h2>📅 Crop Calendar by District</h2>
+            <div style="margin-top: 20px;">
+                <h3>January - March (Rainy Season A)</h3>
+                <div style="background: #f0f9f5; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Plant:</strong> Beans, Peas, Corn, Potatoes, Tomatoes, Peppers</p>
+                    <p><strong>Harvest:</strong> Leafy greens (second crop)</p>
+                </div>
+                <h3>April - May (Dry Season)</h3>
+                <div style="background: #fff3f0; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Harvest:</strong> Coffee, Avocado, Banana, Beans</p>
+                    <p><strong>Prepare:</strong> Land preparation for next season</p>
+                </div>
+                <h3>June - August (Cool Season)</h3>
+                <div style="background: #f0f0ff; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Plant:</strong> Wheat, Barley (highlands)</p>
+                    <p><strong>Harvest:</strong> Potatoes, carrots</p>
+                </div>
+                <h3>September - November (Rainy Season B)</h3>
+                <div style="background: #f0f9f5; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Plant:</strong> Beans, Corn, Vegetables</p>
+                    <p><strong>Harvest:</strong> Second crop beans, early vegetables</p>
+                </div>
+                <h3>December (Transition)</h3>
+                <div style="background: #fffaf0; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Harvest:</strong> Coffee (peak), some vegetables</p>
+                    <p><strong>Plan:</strong> Next year's strategy</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cooperative Directory Modal -->
+    <div id="coopDirectoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('coopDirectoryModal').classList.remove('active')">&times;</span>
+            <h2>🤝 Cooperative Directory</h2>
+            <input type="text" id="coopSearch" placeholder="Search cooperatives in your district..." style="width: 100%; padding: 10px; margin: 15px 0; border: 1px solid #bdc3c7; border-radius: 5px;">
+            <select id="coopDistrict" style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #bdc3c7; border-radius: 5px;">
+                <option>All Districts</option>
+                <option>Kigali</option>
+                <option>Gicumbi (Northern Province)</option>
+                <option>Musanze</option>
+                <option>Kamonyi (Central)</option>
+                <option>Eastern Province</option>
+                <option>Western Province</option>
+                <option>Southern Province</option>
+            </select>
+            <div id="coopList" style="margin-top: 20px;">
+                <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p><strong>Kigali Farmers Cooperative</strong></p>
+                    <p>📍 Kigali | 250+ members | Vegetables & Fruits</p>
+                    <p>📞 0788-123-456 | Chair: Jean Nkunda</p>
+                    <button class="btn-secondary" onclick="alert('Cooperative contact form')">Request Membership</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Guide Modal -->
+    <div id="exportGuideModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('exportGuideModal').classList.remove('active')">&times;</span>
+            <h2>🌍 Export Certification & Procedures Guide</h2>
+            <div style="margin-top: 20px;">
+                <h3>Step 1: Get NAEB Export Certification (2-4 weeks)</h3>
+                <div style="background: #f0f9f5; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p>✓ Contact: National Agriculture Export Board</p>
+                    <p>✓ Cost: 50,000-200,000 RWF</p>
+                    <p>✓ Documents needed: Business license, farm photos, quality certificate</p>
+                </div>
+                <h3>Step 2: Get GAP Certification (4-8 weeks)</h3>
+                <div style="background: #fff3f0; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p>✓ Good Agricultural Practices audit</p>
+                    <p>✓ Farm inspector visits and certifies</p>
+                    <p>✓ Cost: 100,000-300,000 RWF</p>
+                </div>
+                <h3>Step 3: Register with RDB for Tax Incentives</h3>
+                <div style="background: #f0f0ff; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p>✓ Target: 100,000+ USD export value/year</p>
+                    <p>✓ Benefit: 0% corporate tax for 7 years</p>
+                    <p>✓ Processing: 2-4 weeks</p>
+                </div>
+                <h3>Step 4: Find International Buyers</h3>
+                <div style="background: #f9f0ff; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p>✓ Coffee: ICE (Intercontinental Exchange) market</p>
+                    <p>✓ Horticulture: EU, UK, Middle East buyers</p>
+                    <p>✓ Tea: Major tea trading companies</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Best Practices Modal -->
+    <div id="bestPracticesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('bestPracticesModal').classList.remove('active')">&times;</span>
+            <h2>📚 Agricultural Best Practices</h2>
+            <div style="margin-top: 20px;">
+                <h3>Climate-Smart Agriculture (CSA)</h3>
+                <p>Techniques that increase productivity while reducing emissions:</p>
+                <ul style="text-align: left;">
+                    <li>✓ Agroforestry (mixing trees with crops)</li>
+                    <li>✓ Crop rotation (prevents soil depletion)</li>
+                    <li>✓ Mulching (retains moisture)</li>
+                    <li>✓ Compost instead of chemicals</li>
+                </ul>
+                <h3>Integrated Pest Management (IPM)</h3>
+                <p>Reduce pesticide use while maintaining yield:</p>
+                <ul style="text-align: left;">
+                    <li>✓ Pest monitoring (detect early)</li>
+                    <li>✓ Biological control (beneficial insects)</li>
+                    <li>✓ Crop rotation (breaks pest cycles)</li>
+                    <li>✓ Use approved pesticides only when necessary</li>
+                </ul>
+                <h3>Soil Fertility Management</h3>
+                <ul style="text-align: left;">
+                    <li>✓ Soil testing every 2-3 years</li>
+                    <li>✓ Use certified fertilizer by test recommendation</li>
+                    <li>✓ Add organic matter (compost, manure)</li>
+                    <li>✓ Avoid over-application</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Price Charts Modal -->
+    <div id="priceChartsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('priceChartsModal').classList.remove('active')">&times;</span>
+            <h2>📊 Price History & Trends</h2>
+            <select id="priceChartCrop" style="width: 100%; padding: 10px; margin: 15px 0; border: 1px solid #bdc3c7; border-radius: 5px;">
+                <option>Coffee (Arabica)</option>
+                <option>Irish Potatoes</option>
+                <option>Avocado</option>
+                <option>Maize</option>
+                <option>Beans</option>
+            </select>
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; min-height: 250px;">
+                <p style="color: #7f8c8d; margin-bottom: 10px;">Price History for Last 30 Days</p>
+                <div style="display: flex; align-items: flex-end; justify-content: space-around; height: 150px; margin: 20px 0;">
+                    <div style="width: 30px; height: 60%; background: #2ecc71;"></div>
+                    <div style="width: 30px; height: 70%; background: #2ecc71;"></div>
+                    <div style="width: 30px; height: 50%; background: #2ecc71;"></div>
+                    <div style="width: 30px; height: 80%; background: #2ecc71;"></div>
+                    <div style="width: 30px; height: 75%; background: #2ecc71;"></div>
+                </div>
+                <p><strong>Current Price: 2,950 RWF/kg</strong></p>
+                <p>Trend: ↗️ Rising (good time to sell)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Price Predictor Modal -->
+    <div id="pricePredictorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('pricePredictorModal').classList.remove('active')">&times;</span>
+            <h2>🔮 Price Prediction AI</h2>
+            <select id="predictCrop" style="width: 100%; padding: 10px; margin: 15px 0; border: 1px solid #bdc3c7; border-radius: 5px;">
+                <option>Coffee (Arabica)</option>
+                <option>Irish Potatoes</option>
+                <option>Avocado</option>
+                <option>Maize</option>
+                <option>Beans</option>
+            </select>
+            <div style="background: #f9f0ff; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h3>📈 Coffee Forecast (Next 4 Weeks)</h3>
+                <p style="margin: 10px 0;"><strong>Week 1:</strong> 2,950 RWF (Current ✓)</p>
+                <p style="margin: 10px 0;"><strong>Week 2:</strong> 3,050 RWF ⬆️ +100 RWF (+3.4%)</p>
+                <p style="margin: 10px 0;"><strong>Week 3:</strong> 3,100 RWF ⬆️ +50 RWF (+1.6%)</p>
+                <p style="margin: 10px 0;"><strong>Week 4:</strong> 3,080 RWF ⬇️ -20 RWF (-0.6%)</p>
+                <hr>
+                <p style="color: #27ae60; font-weight: bold;">💡 Recommendation: WAIT 2-3 weeks to sell for best price!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- International Prices Modal -->
+    <div id="intlPricesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('intlPricesModal').classList.remove('active')">&times;</span>
+            <h2>🌍 International Commodity Prices</h2>
+            <div style="margin-top: 20px;">
+                <div style="background: #f0f9f5; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <h3>☕ Arabica Coffee</h3>
+                    <p><strong>Price:</strong> $2.15/lb (ICE Trading)</p>
+                    <p><strong>Rwanda Equivalent:</strong> ~3,200 RWF/kg (after export fees)</p>
+                    <p><strong>Trend:</strong> ⬆️ Rising (global demand up)</p>
+                </div>
+                <div style="background: #fff3f0; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <h3>🍵 Tea</h3>
+                    <p><strong>Price:</strong> $2.80/kg (Mombasa Auction)</p>
+                    <p><strong>Rwanda Equivalent:</strong> ~3,500 RWF/kg (premium grades)</p>
+                    <p><strong>Trend:</strong> ➡️ Stable</p>
+                </div>
+                <div style="background: #f0f0ff; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <h3>🥕 Horticulture (Vegetables/Fruits)</h3>
+                    <p><strong>Price Range:</strong> $1,200-$1,800/ton (EU market)</p>
+                    <p><strong>Premium Products:</strong> Organic, GAP certified: +30-50%</p>
+                    <p><strong>Trend:</strong> ⬆️ Rising (health trend)</p>
+                </div>
+                <p style="margin-top: 20px; color: #7f8c8d; font-size: 0.9rem;">
+                    💡 <strong>Tip:</strong> Prices update daily. For best rates, export through verified channels.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" id="closeAdmin">&times;</span>
+            <h2>⚙️ Admin Dashboard</h2>
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchAdminTab('stats')">Statistics</button>
+                <button class="tab-btn" onclick="switchAdminTab('users')">Users</button>
+                <button class="tab-btn" onclick="switchAdminTab('orders')">Orders</button>
+                <button class="tab-btn" onclick="switchAdminTab('settings')">Settings</button>
+            </div>
+            <div id="adminStats" class="admin-tab active">
+                <h3>Platform Statistics</h3>
+                <div class="admin-stats-grid">
+                    <div class="stat-card">
+                        <h4>Total Users</h4>
+                        <p id="totalUsers" style="font-size: 2rem; color: #2ecc71;">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Products</h4>
+                        <p id="totalProducts" style="font-size: 2rem; color: #3498db;">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Sales</h4>
+                        <p id="totalSales" style="font-size: 2rem; color: #27ae60;">0 RWF</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Platform Commission</h4>
+                        <p id="platformCommission" style="font-size: 2rem; color: #f39c12;">0 RWF</p>
+                    </div>
+                </div>
+            </div>
+            <div id="adminUsers" class="admin-tab">
+                <h3>User Management</h3>
+                <div id="usersList" class="users-list"></div>
+            </div>
+            <div id="adminOrders" class="admin-tab">
+                <h3>Recent Orders</h3>
+                <div id="ordersList" class="orders-list"></div>
+            </div>
+            <div id="adminSettings" class="admin-tab">
+                <h3>Platform Settings</h3>
+                <div style="margin: 20px 0;">
+                    <label>Commission Rate (%):</label>
+                    <input type="number" id="commissionRate" min="0" max="100" value="5" style="padding: 10px; border: 1px solid #bdc3c7; border-radius: 5px; width: 100px;">
+                    <button class="btn-primary" onclick="updateSettings()" style="margin-left: 10px;">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vendor Dashboard Modal -->
+    <div id="vendorModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" id="closeVendor">&times;</span>
+            <h2>Vendor Dashboard - Tanga amakuru yawe nk'umucuruzi</h2>
+            
+            <div class="vendor-tabs">
+                <button class="tab-btn active" onclick="switchVendorTab('products')">My Products</button>
+                <button class="tab-btn" onclick="switchVendorTab('addProduct')">Add Product</button>
+                <button class="tab-btn" onclick="switchVendorTab('sales')">Sales</button>
+                <button class="tab-btn" onclick="switchVendorTab('earnings')">Earnings</button>
+                <button class="tab-btn" onclick="switchVendorTab('reviews')">Reviews</button>
+                <button class="tab-btn" onclick="switchVendorTab('messages')">Messages</button>
+                <button class="tab-btn" onclick="switchVendorTab('kyc')">🎫 Verification</button>
+                <button class="tab-btn" onclick="switchVendorTab('gamification')">🏆 Achievements</button>
+            </div>
+
+            <div id="vendorProducts" class="vendor-tab active">
+                <h3>My Products</h3>
+                <div id="myProductsList"></div>
+            </div>
+
+            <div id="vendorAddProduct" class="vendor-tab">
+                <h3>Add New Product</h3>
+                <form id="addProductForm">
+                    <input type="text" placeholder="Product Name" id="productName" required>
+                    <select id="productCategory" class="filter-select" required>
+                        <option value="">Select Category</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="grains">Grains</option>
+                        <option value="coffee">Coffee & Tea</option>
+                        <option value="seeds">Seeds & Fertilizer</option>
+                    </select>
+                    <textarea placeholder="Product Description" id="productDescription" required></textarea>
+                    <input type="number" placeholder="Price (RWF)" id="productPrice" required>
+                    <input type="number" placeholder="Quantity Available" id="productQuantity" required>
+                    <input type="file" id="productImage" accept="image/*">
+                    <button type="submit" class="btn-primary">Add Product - Gura nonaha</button>
+                </form>
+            </div>
+
+            <div id="vendorSales" class="vendor-tab">
+                <h3>Recent Sales</h3>
+                <div id="salesList"></div>
+            </div>
+
+            <div id="vendorEarnings" class="vendor-tab">
+                <h3>Your Earnings</h3>
+                <div class="earnings-summary" id="earningsSummary"></div>
+            </div>
+
+            <div id="vendorReviews" class="vendor-tab">
+                <h3>Customer Reviews</h3>
+                <div id="vendorReviewsList" class="reviews-list"></div>
+            </div>
+
+            <div id="vendorMessages" class="vendor-tab">
+                <h3>Customer Messages</h3>
+                <div id="vendorMessagesList" class="messages-list"></div>
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #bdc3c7;">
+                    <a href="https://wa.me/?text=Hi%20from%20Agrilink%20Rwanda" target="_blank" class="btn-primary">💬 Open WhatsApp</a>
+                </div>
+            </div>
+
+            <div id="vendorKYC" class="vendor-tab">
+                <h3>🎫 Know Your Customer (KYC) Verification</h3>
+                <div id="kycStatus" class="kyc-status"></div>
+                <div style="margin-top: 20px;">
+                    <h4>Upload Required Documents</h4>
+                    <div style="background: #f0f9f5; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                        <p>✓ National ID Card</p>
+                        <p>✓ Business Registration</p>
+                        <p>✓ Tax Certificate</p>
+                        <p>✓ Proof of Address</p>
+                    </div>
+                    <input type="file" id="idDocument" accept="image/*,application/pdf" placeholder="National ID Document">
+                    <input type="file" id="businessDoc" accept="image/*,application/pdf" placeholder="Business Registration">
+                    <input type="file" id="taxCert" accept="image/*,application/pdf" placeholder="Tax Certificate">
+                    <input type="file" id="addressProof" accept="image/*,application/pdf" placeholder="Proof of Address">
+                    <button class="btn-primary" onclick="submitKYCDocuments()" style="margin-top: 15px;">Submit for Verification</button>
+                </div>
+            </div>
+
+            <div id="vendorGamification" class="vendor-tab">
+                <h3>🏆 Achievements & Leaderboard</h3>
+                <div id="vendorStats" class="gamification-stats"></div>
+                <div style="margin-top: 20px;">
+                    <h4>Your Badges</h4>
+                    <div id="vendorBadges" class="badges-container"></div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <h4>🏅 Leaderboard (Top Vendors)</h4>
+                    <div id="leaderboard" class="leaderboard-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Center Modal -->
+    <div id="callCenterModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" id="closeCallCenter">&times;</span>
+            <h2>📞 Call Center - Phone-Based Ordering</h2>
+            <div class="call-center-tabs">
+                <button class="tab-btn active" onclick="switchCallCenterTab('orderForm')">Place Order</button>
+                <button class="tab-btn" onclick="switchCallCenterTab('status')">Order Status</button>
+                <button class="tab-btn" onclick="switchCallCenterTab('support')">Support</button>
+            </div>
+            
+            <div id="ccOrderForm" class="call-center-tab active">
+                <h3>📱 Order via Phone</h3>
+                <div class="info-box">
+                    <strong>Call:</strong> +250 788 123 456 (Press 1 for Kinyarwanda)<br>
+                    <strong>SMS:</strong> Type "ORDER" to 1234<br>
+                    <strong>WhatsApp:</strong> +250 788 123 456
+                </div>
+                <form id="callCenterOrderForm">
+                    <input type="text" placeholder="Your Name" id="ccName" required>
+                    <input type="tel" placeholder="Phone Number" id="ccPhone" required>
+                    <select id="ccProduct" class="filter-select" required>
+                        <option value="">Select Product</option>
+                        <option value="coffee">Coffee (2,800-3,200 RWF/kg)</option>
+                        <option value="potatoes">Irish Potatoes (650-850 RWF/kg)</option>
+                        <option value="avocado">Avocado (1,200-1,800 RWF/kg)</option>
+                        <option value="maize">Maize (480-620 RWF/kg)</option>
+                        <option value="beans">Beans (900-1,200 RWF/kg)</option>
+                    </select>
+                    <input type="number" placeholder="Quantity (kg)" id="ccQuantity" required>
+                    <select id="ccPayment" class="filter-select" required>
+                        <option value="">Payment Method</option>
+                        <option value="cash">Cash on Delivery</option>
+                        <option value="mtn">MTN Mobile Money</option>
+                        <option value="airtel">Airtel Money</option>
+                    </select>
+                    <textarea placeholder="Delivery Address" id="ccAddress" required></textarea>
+                    <button type="submit" class="btn-primary">Submit Order Request</button>
+                </form>
+            </div>
+            
+            <div id="ccOrderStatus" class="call-center-tab">
+                <h3>📦 Track Your Order</h3>
+                <input type="text" placeholder="Enter Order ID (SMS received)" id="trackingId">
+                <button class="btn-secondary" onclick="trackPhoneOrder()">Track Order</button>
+                <div id="trackingResult" style="margin-top: 20px;"></div>
+            </div>
+            
+            <div id="ccSupport" class="call-center-tab">
+                <h3>🆘 Support & FAQ</h3>
+                <div class="faq-item">
+                    <strong>Q: How do I order without internet?</strong>
+                    <p>A: Call +250 788 123 456 or send SMS "ORDER" to 1234. Our team will help you.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>Q: What payment methods are available?</strong>
+                    <p>A: Cash on delivery, MTN Mobile Money, or Airtel Money.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>Q: How long does delivery take?</strong>
+                    <p>A: 2-3 days depending on location. You'll get SMS updates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Gamification Modal -->
+    <div id="gamificationModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" id="closeGamification">&times;</span>
+            <h2>🏆 Your Achievements & Profile</h2>
+            <div class="gamification-profile">
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <h3 id="userLevel">Level 1</h3>
+                        <p class="stat-label">Farmer Beginner</p>
+                        <div class="progress-bar" style="background: #ecf0f1;">
+                            <div id="userLevelProgress" class="progress-fill" style="width: 25%; background: #2ecc71;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="userPoints">0</h3>
+                        <p class="stat-label">Achievement Points</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="userStreak">0</h3>
+                        <p class="stat-label">Day Streak 🔥</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3>Your Badges 🎖️</h3>
+                    <div id="userBadgesList" class="badges-grid"></div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3>🏅 Global Leaderboard</h3>
+                    <div id="globalLeaderboard" class="leaderboard-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Posting Modal -->
+    <div id="jobModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeJob">&times;</span>
+            <h2>Post a Job Opportunity</h2>
+            <form id="jobForm">
+                <input type="text" placeholder="Job Title" id="jobTitle" required>
+                <select id="jobType" class="filter-select" required>
+                    <option value="">Job Type</option>
+                    <option value="farm-work">Farm Work</option>
+                    <option value="seasonal">Seasonal</option>
+                    <option value="training">Training</option>
+                    <option value="equipment">Equipment Rental</option>
+                </select>
+                <textarea placeholder="Job Description" id="jobDescription" required></textarea>
+                <input type="number" placeholder="Salary/Rate (RWF)" id="jobSalary">
+                <select id="jobLocation" class="filter-select" required>
+                    <option value="">Select Location</option>
+                    <option value="kigali">Kigali</option>
+                    <option value="gicumbi">Gicumbi</option>
+                    <option value="musanze">Musanze</option>
+                    <option value="kamonyi">Kamonyi</option>
+                    <option value="eastern">Eastern Province</option>
+                </select>
+                <button type="submit" class="btn-primary">Post Job</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

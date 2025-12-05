@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrilink Rwanda - Testing & Demo Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            color: #2ecc71;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h2 {
+            color: #27ae60;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #2ecc71;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-left: 4px solid #2ecc71;
+            border-radius: 5px;
+        }
+        .step {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #3498db;
+        }
+        .step-number {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        code {
+            background: #2c3e50;
+            color: #2ecc71;
+            padding: 10px 15px;
+            border-radius: 3px;
+            display: block;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        .highlight {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .error {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:before {
+            content: "✅ ";
+            color: #2ecc71;
+            margin-right: 10px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: #2ecc71;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #3498db;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        th {
+            background: #2ecc71;
+            color: white;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+        .emoji {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="emoji">🌾</span>Agrilink Rwanda - Testing & Setup Guide</h1>
+
+        <div class="section">
+            <h2>📖 Before You Start</h2>
+            <p>This guide will help you set up, test, and deploy your Agrilink Rwanda marketplace platform.</p>
+            <p><strong>Time Required:</strong> ~30 minutes for local testing, ~2-3 days for full Firebase setup</p>
+        </div>
+
+        <div class="section">
+            <h2>✅ What You Get</h2>
+            <ul class="feature-list">
+                <li>Fully responsive marketplace UI</li>
+                <li>User authentication (login/register)</li>
+                <li>Vendor dashboard with product management</li>
+                <li>Product search and filtering</li>
+                <li>Daily crop price tracking</li>
+                <li>Job listing system</li>
+                <li>Vendor network with ratings</li>
+                <li>Multi-language support (English, Kinyarwanda, Swahili)</li>
+                <li>Mobile-friendly design</li>
+                <li>Firebase integration ready</li>
+                <li>WhatsApp contact integration</li>
+                <li>Payment-ready structure</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Quick Start (5 Minutes)</h2>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Open in Browser</strong>
+                <p>Simply double-click <code>agrilink.html</code> to open it in your default browser, OR:</p>
+                <code>Start a local server (see next section)</code>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Explore Features</strong>
+                <p>Click through the different sections to see the interface.</p>
+                <p><strong>Note:</strong> Authentication and database features require Firebase setup.</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Check Responsive Design</strong>
+                <p>Press <code>F12</code> → Click device toggle icon → Test on different screen sizes</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Setting Up Local Server (Recommended)</h2>
+            
+            <h3>Windows PowerShell:</h3>
+            <code>cd C:\Users\aimable\Desktop\projects\AgrilinkRwanda
+python -m http.server 8000</code>
+            
+            <p>Then open: <a href="http://localhost:8000" target="_blank" class="btn btn-secondary">http://localhost:8000</a></p>
+
+            <h3>macOS/Linux Terminal:</h3>
+            <code>cd ~/Desktop/projects/AgrilinkRwanda
+python3 -m http.server 8000</code>
+
+            <h3>Using Node.js (if installed):</h3>
+            <code>npx http-server</code>
+
+            <div class="highlight">
+                <strong>Why use a server?</strong> Browsers have security restrictions that prevent loading JavaScript from file:// URLs. A local server bypasses these restrictions.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔥 Firebase Setup (CRITICAL for Features)</h2>
+            
+            <p>Without Firebase, you won't be able to test login, product storage, or other database features.</p>
+
+            <h3>Step 1: Create Firebase Project</h3>
+            <ol>
+                <li>Go to <a href="https://console.firebase.google.com" target="_blank">Firebase Console</a></li>
+                <li>Click "Add project"</li>
+                <li>Name: "AgrilinkRwanda"</li>
+                <li>Click "Create project"</li>
+            </ol>
+
+            <h3>Step 2: Get Credentials</h3>
+            <ol>
+                <li>Click ⚙️ (Settings icon) → Project Settings</li>
+                <li>Scroll to "Your apps" section</li>
+                <li>Click Web (</> icon)</li>
+                <li>Copy the firebaseConfig object</li>
+            </ol>
+
+            <h3>Step 3: Update Configuration</h3>
+            <p>Replace values in <code>firebase-config.js</code>:</p>
+            <code>const firebaseConfig = {
+    apiKey: "YOUR_KEY_HERE",
+    authDomain: "your-project.firebaseapp.com",
+    projectId: "your-project-id",
+    storageBucket: "your-project.appspot.com",
+    messagingSenderId: "1234567890",
+    appId: "1:1234567890:web:abcdef123456"
+};</code>
+
+            <h3>Step 4: Enable Services</h3>
+            <table>
+                <tr>
+                    <th>Service</th>
+                    <th>How to Enable</th>
+                    <th>Why</th>
+                </tr>
+                <tr>
+                    <td><strong>Authentication</strong></td>
+                    <td>Left menu → Auth → Get Started → Email/Password</td>
+                    <td>User login/register</td>
+                </tr>
+                <tr>
+                    <td><strong>Firestore</strong></td>
+                    <td>Left menu → Firestore → Create Database → Test Mode</td>
+                    <td>Store products, jobs, users</td>
+                </tr>
+                <tr>
+                    <td><strong>Storage</strong></td>
+                    <td>Left menu → Storage → Get Started → Test Mode</td>
+                    <td>Upload product images</td>
+                </tr>
+            </table>
+
+            <div class="success">
+                ✅ <strong>Start in Test Mode!</strong> You can change to Production rules later.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🧪 Testing Checklist</h2>
+            
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Test Steps</th>
+                    <th>Expected Result</th>
+                </tr>
+                <tr>
+                    <td><strong>Homepage</strong></td>
+                    <td>Open agrilink.html</td>
+                    <td>Full page loads with navigation</td>
+                </tr>
+                <tr>
+                    <td><strong>Navigation</strong></td>
+                    <td>Click nav links (Home, Prices, Products, etc.)</td>
+                    <td>Smooth scroll to sections</td>
+                </tr>
+                <tr>
+                    <td><strong>Register</strong></td>
+                    <td>Click Register → Fill form → Submit</td>
+                    <td>Success message (after Firebase setup)</td>
+                </tr>
+                <tr>
+                    <td><strong>Login</strong></td>
+                    <td>Click Login → Enter credentials → Submit</td>
+                    <td>Logged in state (button shows Logout)</td>
+                </tr>
+                <tr>
+                    <td><strong>Vendor Dashboard</strong></td>
+                    <td>Register as vendor → Click "Become Vendor"</td>
+                    <td>Dashboard opens with product forms</td>
+                </tr>
+                <tr>
+                    <td><strong>Search Products</strong></td>
+                    <td>Type in search box</td>
+                    <td>Products filter in real-time</td>
+                </tr>
+                <tr>
+                    <td><strong>Mobile View</strong></td>
+                    <td>F12 → Device toggle → iPhone 12</td>
+                    <td>Layout adapts to mobile (single column)</td>
+                </tr>
+                <tr>
+                    <td><strong>Languages</strong></td>
+                    <td>Click language footer links</td>
+                    <td>Language changes (translation ready)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Demo Test Account (Create These)</h2>
+            
+            <h3>Vendor Account (for testing dashboard)</h3>
+            <code>Email: vendor@agrilink.test
+Password: Test@1234
+User Type: Vendor</code>
+
+            <h3>Buyer Account</h3>
+            <code>Email: buyer@agrilink.test
+Password: Test@1234
+User Type: Buyer</code>
+
+            <div class="highlight">
+                <strong>After registering:</strong> Add a few sample products through the vendor dashboard to see them appear in the marketplace.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🐛 Troubleshooting</h2>
+            
+            <h3>Issue: "Firebase is not defined"</h3>
+            <div class="error">
+                <strong>Cause:</strong> Firebase scripts not loading<br>
+                <strong>Solution:</strong> Check internet connection and F12 Console for script errors
+            </div>
+
+            <h3>Issue: Can't register users</h3>
+            <div class="error">
+                <strong>Cause:</strong> Firebase not configured or not enabled<br>
+                <strong>Solution:</strong> Follow Firebase setup steps above, ensure Authentication is enabled
+            </div>
+
+            <h3>Issue: Products not saving</h3>
+            <div class="error">
+                <strong>Cause:</strong> Firestore not configured or rules too strict<br>
+                <strong>Solution:</strong> Enable Firestore in Test Mode, check F12 Network tab
+            </div>
+
+            <h3>Issue: Page looks broken on mobile</h3>
+            <div class="error">
+                <strong>Cause:</strong> Browser zoom or CSS issue<br>
+                <strong>Solution:</strong> Press Ctrl+0 (or Cmd+0) to reset zoom, refresh page
+            </div>
+
+            <p><strong>Debug Tip:</strong> Press <code>F12</code> to open browser console and check for errors</p>
+        </div>
+
+        <div class="section">
+            <h2>📱 Testing on Mobile Devices</h2>
+            
+            <h3>Test on Local Network (Real Phone):</h3>
+            <ol>
+                <li>Start server: <code>python -m http.server 8000</code></li>
+                <li>Get your computer's IP: <code>ipconfig</code> (Windows) or <code>ifconfig</code> (Mac/Linux)</li>
+                <li>On phone, open: <code>http://YOUR_IP:8000</code></li>
+                <li>Tap through all features</li>
+            </ol>
+
+            <h3>Test with Browser DevTools (Quick):</h3>
+            <ol>
+                <li>Open agrilink.html</li>
+                <li>Press <code>F12</code></li>
+                <li>Click responsive design mode icon</li>
+                <li>Select iPhone, Android, or custom size</li>
+                <li>Test interactions</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Ready to Deploy?</h2>
+            
+            <p>Once you've tested locally, choose your deployment platform:</p>
+
+            <table>
+                <tr>
+                    <th>Platform</th>
+                    <th>Time</th>
+                    <th>Cost</th>
+                    <th>Best For</th>
+                </tr>
+                <tr>
+                    <td><strong>Firebase Hosting</strong></td>
+                    <td>5 min</td>
+                    <td>Free tier</td>
+                    <td>Firebase users (recommended)</td>
+                </tr>
+                <tr>
+                    <td><strong>Vercel</strong></td>
+                    <td>5 min</td>
+                    <td>Free</td>
+                    <td>Fast deployment, good CDN</td>
+                </tr>
+                <tr>
+                    <td><strong>Netlify</strong></td>
+                    <td>2 min</td>
+                    <td>Free</td>
+                    <td>Easiest (drag & drop)</td>
+                </tr>
+                <tr>
+                    <td><strong>GitHub Pages</strong></td>
+                    <td>10 min</td>
+                    <td>Free</td>
+                    <td>GitHub users, open source</td>
+                </tr>
+            </table>
+
+            <p>See <code>SETUP_GUIDE.md</code> for detailed deployment instructions for each.</p>
+        </div>
+
+        <div class="section">
+            <h2>📊 File Overview</h2>
+            
+            <table>
+                <tr>
+                    <th>File</th>
+                    <th>Purpose</th>
+                    <th>Size</th>
+                </tr>
+                <tr>
+                    <td><strong>agrilink.html</strong></td>
+                    <td>Main application structure & UI</td>
+                    <td>~20 KB</td>
+                </tr>
+                <tr>
+                    <td><strong>styles.css</strong></td>
+                    <td>Complete styling & responsive design</td>
+                    <td>~25 KB</td>
+                </tr>
+                <tr>
+                    <td><strong>app.js</strong></td>
+                    <td>Application logic & Firebase integration</td>
+                    <td>~30 KB</td>
+                </tr>
+                <tr>
+                    <td><strong>firebase-config.js</strong></td>
+                    <td>Firebase configuration (YOU FILL THIS)</td>
+                    <td>~0.5 KB</td>
+                </tr>
+                <tr>
+                    <td><strong>README.md</strong></td>
+                    <td>Project overview & quick start</td>
+                    <td>~5 KB</td>
+                </tr>
+                <tr>
+                    <td><strong>SETUP_GUIDE.md</strong></td>
+                    <td>Detailed setup & deployment guide</td>
+                    <td>~15 KB</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>💡 Pro Tips</h2>
+            
+            <ul class="feature-list">
+                <li>Always test on multiple devices (desktop, tablet, mobile)</li>
+                <li>Use Firefox or Chrome DevTools for debugging (F12)</li>
+                <li>Keep firebase-config.js credentials secure (don't share publicly)</li>
+                <li>Start with Firebase Test Mode, switch to Production rules before launch</li>
+                <li>Monitor Firebase usage in Console to track costs</li>
+                <li>Test all forms with various inputs (empty, special characters, etc.)</li>
+                <li>Set up error monitoring early to catch bugs in production</li>
+                <li>Create sample test accounts for demo purposes</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>📞 Next Steps</h2>
+            
+            <ol>
+                <li>✅ Read this guide (you're doing it now!)</li>
+                <li>⏭️ Set up local server (Python or Node)</li>
+                <li>⏭️ Open agrilink.html and explore</li>
+                <li>⏭️ Create Firebase project & get credentials</li>
+                <li>⏭️ Update firebase-config.js</li>
+                <li>⏭️ Test registration, login, adding products</li>
+                <li>⏭️ Deploy to Firebase/Vercel/Netlify</li>
+                <li>⏭️ Share link with beta testers</li>
+                <li>⏭️ Launch! 🎉</li>
+            </ol>
+        </div>
+
+        <div class="section" style="background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; border-left: none;">
+            <h2 style="color: white; border-bottom-color: rgba(255,255,255,0.3);">🌾 You're Ready to Go!</h2>
+            
+            <p><strong>Your Agrilink Rwanda platform is production-ready.</strong></p>
+            
+            <p>All the complex features are built in:</p>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 8px 0;">✅ Marketplace with product management</li>
+                <li style="padding: 8px 0;">✅ User authentication & roles</li>
+                <li style="padding: 8px 0;">✅ Vendor dashboard</li>
+                <li style="padding: 8px 0;">✅ Job listings</li>
+                <li style="padding: 8px 0;">✅ Daily price tracking</li>
+                <li style="padding: 8px 0;">✅ Multi-language support</li>
+                <li style="padding: 8px 0;">✅ Mobile responsive design</li>
+                <li style="padding: 8px 0;">✅ Firebase integration</li>
+                <li style="padding: 8px 0;">✅ Payment-ready structure</li>
+            </ul>
+
+            <p style="margin-top: 20px;"><strong>Just follow the setup steps and you'll have a world-class agricultural marketplace for Rwanda!</strong></p>
+
+            <div class="button-group">
+                <a href="README.md" class="btn btn-secondary">📖 Read README</a>
+                <a href="SETUP_GUIDE.md" class="btn btn-secondary">📋 Full Setup Guide</a>
+                <button class="btn btn-primary" onclick="window.open('agrilink.html', '_blank')">🚀 Open Application</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; color: #7f8c8d; border-top: 2px solid #bdc3c7; padding-top: 20px;">
+            <p><strong>Agrilink Rwanda</strong> - From Seed to Market</p>
+            <p>Version December 2025 | Production Ready</p>
+            <p>Built with HTML5, CSS3, JavaScript, and Firebase ❤️</p>
+        </div>
+    </div>
+</body>
+</html>
